@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<div class="attendance-page">
+
+    <div class="page-heading">
+        <div>
+            <h2>Attendance Management</h2>
+            <p>Select a subject to take or edit attendance.</p>
+        </div>
+    </div>
+
+    <div class="subject-grid">
+
+        {% for item in subjects %}
+
+        <div class="subject-card">
+
+            <div class="subject-icon">📚</div>
+
+            <h3>{{ item.subject }}</h3>
+
+            <p>Course: {{ item.course }}</p>
+            <p>Semester: {{ item.sem }}</p>
+
+            <div class="subject-actions">
+
+                <a href="{% url 'addattendance' %}?subject={{ item.id }}&sem={{ item.sem }}&course={{ item.course }}"
+                   class="take-link">
+                    Take Attendance →
+                </a>
+
+                <a href="{% url 'updateattendance' %}?subject={{ item.id }}&sem={{ item.sem }}&course={{ item.course }}"
+                   class="edit-link">
+                    Edit Attendance
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No subjects available. Please add subjects first.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

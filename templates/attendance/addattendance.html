@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<div class="attendance-container">
+    <h2>Take Attendance</h2>
+
+    <h3>{{ subject.subject }}</h3>
+    <p>Course: {{ subject.course }}</p>
+    <p>Semester: {{ subject.sem }}</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="subject"
+               value="{{ subject.id }}">
+
+        <div class="date-field">
+            <label for="{{ myform.date.id_for_label }}">
+                Attendance Date:
+            </label>
+            {{ myform.date }}
+            {{ myform.date.errors }}
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Enrollment No.</th>
+                    <th>Student Name</th>
+                    <th>Present</th>
+                    <th>Absent</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+<tr>
+    <td>{{ student.enroll_no }}</td>
+    <td>{{ student.name }}</td>
+
+    <td class="attendance-choice">
+        <label class="present-box">
+            <input type="radio"
+                   name="status_{{ student.pk }}"
+                   value="Present">
+            Present
+        </label>
+
+        <label class="absent-box">
+            <input type="radio"
+                   name="status_{{ student.pk }}"
+                   value="Absent">
+            Absent
+        </label>
+    </td>
+</tr>
+{% endfor %}
+            </tbody>
+        </table>
+
+        {% if students %}
+            <button type="submit">Save Attendance</button>
+        {% endif %}
+    </form>
+</div>
+
+{% endblock %}
+
+
+
+

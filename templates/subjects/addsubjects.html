@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+
+{% block 'content' %}
+
+<div class="form-page">
+    <div class="form-card">
+
+        <h1>Add Subject</h1>
+        <p class="subtitle">Enter the subject details below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if myform.errors %}
+    <div class="error-box">
+        Please correct the errors below.
+        {{ myform.non_field_errors }}
+
+        {% for field in myform %}
+            {% for error in field.errors %}
+                <p>{{ field.label }}: {{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+    </div>
+{% endif %}
+
+            {% for field in myform %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Add Subject</button>
+                <a href="{% url 'allsubjects' %}" class="cancel-btn">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<h2>Student Attendance Report</h2>
+
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Enrollment No.</th>
+            <th>Student Name</th>
+            <th>Subject</th>
+            <th>Total Lectures</th>
+            <th>Present/Absent</th>
+            
+            <th>Attendance %</th>
+        </tr>
+    </thead>
+
+    {% regroup result by course as courses %}
+
+    {% for course in courses %}
+    <tbody>
+        <tr class="course-row">
+            <td colspan="7">Course: {{ course.grouper }}</td>
+        </tr>
+
+        {% regroup course.list by sem as semesters %}
+
+        {% for sem in semesters %}
+        <tr class="semester-row">
+            <td colspan="7">Semester: {{ sem.grouper }}</td>
+        </tr>
+
+        {% regroup sem.list by student as students %}
+
+        {% for student in students %}
+            {% for item in student.list %}
+            <tr>
+                {% if forloop.first %}
+                <td rowspan="{{ student.list|length }}">
+                    {{ item.student.enroll_no }}
+                </td>
+                <td rowspan="{{ student.list|length }}">
+                    {{ item.student.name }}
+                </td>
+                {% endif %}
+
+                <td>{{ item.subject }}</td>
+                <td>{{ item.total }}</td>
+                <td>{{ item.present }}</td>
+                <td>{{ item.per }}%</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+        {% endfor %}
+    </tbody>
+    {% empty %}
+    <tbody>
+        <tr>
+            <td colspan="7">No attendance records available.</td>
+        </tr>
+    </tbody>
+    {% endfor %}
+</table>
+
+{% endblock %}

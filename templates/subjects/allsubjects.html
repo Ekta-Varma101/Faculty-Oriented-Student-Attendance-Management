@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+
+{% block 'content' %}
+
+<div class="students-page">
+
+    <div class="page-header">
+        <div>
+            <h1>All Subjects</h1>
+            <p>Subjects organized by course and semester</p>
+        </div>
+
+        <a href="{% url 'addsubject' %}" class="add-btn">
+            + Add Subject
+        </a>
+    </div>
+
+    {% regroup data|dictsort:"course" by course as course_list %}
+
+    {% for course_group in course_list %}
+
+        <div class="course-card">
+
+            <div class="course-heading">
+                <h2>{{ course_group.grouper }}</h2>
+            </div>
+
+            {% regroup course_group.list|dictsort:"sem" by sem as semester_list %}
+
+            {% for semester_group in semester_list %}
+
+                <div class="semester-section">
+
+                    <h3 class="semester-heading">
+                        Semester {{ semester_group.grouper }}
+                    </h3>
+
+                    <div class="table-container">
+                        <table class="students-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Subject ID </th>
+                                    <th>Code</th>
+                                    <th>Subject</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for subject in semester_group.list %}
+                                    <tr>
+                                        <td>{{ subject.id }}</td>
+                                        <td>{{ subject.sub_code }}</td>
+                                        <td>{{ subject.subject }}</td>
+                                        
+                                        
+
+                                        <td class="actions">
+                                            <a href="{% url 'updatesubject' subject.id %}"
+                                               class="edit-btn">
+                                                Update
+                                            </a>
+
+                                            <a href="{% url 'deletesubject' subject.id %}"
+                                               class="delete-btn">
+                                                Delete
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No Subjects Found</h3>
+            <p>Please add subjects to display them here.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

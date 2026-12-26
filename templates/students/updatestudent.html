@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+
+
+<div class="student-form-page">
+
+    <div class="form-header">
+        <a href="{% url 'allstudent' %}" class="back-link">
+            ← Back to Students
+        </a>
+        <h2>Update Student</h2>
+        <p>Update the details of the selected student.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-heading">
+            <div class="form-icon">✏️</div>
+            <div>
+                <h3>Edit Student Information</h3>
+                <p>Make the required changes and save them.</p>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if myform.errors %}
+                <div class="form-errors">
+                    Please correct the errors shown below.
+                    {{ myform.errors }}
+                </div>
+            {% endif %}
+
+            {% for field in myform %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="field-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <a href="{% url 'allstudent' %}" class="cancel-btn">
+                    Cancel
+                </a>
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

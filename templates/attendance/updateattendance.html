@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<div class="update-attendance-page">
+
+    <h2>Edit Attendance</h2>
+    <p>{{ subject.subject }} — {{ subject.course }} — Semester {{ subject.sem }}</p>
+
+    <form method="GET" class="attendance-date-form">
+        <input type="hidden" name="subject" value="{{ subject.id }}">
+
+        <div>
+            <label>Select Date</label>
+            <input type="date"
+                   name="date"
+                   value="{{ selected_date }}"
+                   required>
+        </div>
+
+        <button type="submit">Show Attendance</button>
+    </form>
+
+    {% if selected_date %}
+
+    <h3>Attendance for {{ selected_date }}</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="subject" value="{{ subject.id }}">
+        <input type="hidden" name="date" value="{{ selected_date }}">
+
+        <div class="attendance-table-wrapper">
+            <table class="update-attendance-table">
+                <thead>
+                    <tr>
+                        <th>Enrollment No.</th>
+                        <th>Student Name</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.enroll_no }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>
+                            <select name="status_{{ student.enroll_no }}" required>
+                                <option value="">Select Status</option>
+
+                                <option value="Present"
+                                    {% if student.saved_status == 'Present' %}selected{% endif %}>
+                                    Present
+                                </option>
+
+                                <option value="Absent"
+                                    {% if student.saved_status == 'Absent' %}selected{% endif %}>
+                                    Absent
+                                </option>
+                            </select>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">No students found for this subject.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <button type="submit" class="update-attendance-btn">
+            Update Attendance
+        </button>
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

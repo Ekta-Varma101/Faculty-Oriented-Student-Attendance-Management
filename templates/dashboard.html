@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+
+<div class="dashboard">
+
+    <div class="welcome">
+        <div>
+            <h2>Student Attendance Dashboard</h2>
+            <p>Manage students, subjects and attendance in one place.</p>
+        </div>
+        <div class="welcome-tag">Attendance Management System</div>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">👨‍🎓</span>
+                <span class="stat-label">Students</span>
+            </div>
+            <h2>{{ total_students|default:0 }}</h2>
+            <p>Total registered students</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">📚</span>
+                <span class="stat-label">Subjects</span>
+            </div>
+            <h2>{{ total_subjects|default:0 }}</h2>
+            <p>Total available subjects</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">📝</span>
+                <span class="stat-label">Records</span>
+            </div>
+            <h2>{{ total_attendance|default:0 }}</h2>
+            <p>Total attendance entries</p>
+        </div>
+
+    </div>
+
+    <!-- Student and Subject Management -->
+    <div class="section-heading">
+        <h3>1. Student & Subject Management</h3>
+        <p>Maintain student information and organize subjects by course and semester.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">👨‍🎓</div>
+            <h3>Student Management</h3>
+            <p>
+                Add new students and manage enrollment number, student name,
+                course and semester. Update student details or delete records
+                when necessary.
+            </p>
+            <div class="feature-points">
+                <span>✓ Add students</span>
+                <span>✓ Update student details</span>
+                <span>✓ Delete student records</span>
+            </div>
+            <a href="{% url 'allstudent' %}" class="demo-button">See Demo →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Subject Management</h3>
+            <p>
+                Manage subjects with their respective course and semester
+                so attendance can be recorded for the correct student group.
+            </p>
+            <div class="feature-points">
+                <span>✓ Add and manage subjects</span>
+                <span>✓ Assign course and semester</span>
+                <span>✓ Organize subjects correctly</span>
+            </div>
+            <a href="{% url 'allsubjects' %}" class="demo-button">See Demo →</a>
+        </div>
+
+    </div>
+
+    <!-- Attendance Management -->
+    <div class="section-heading">
+        <h3>2. Attendance Management</h3>
+        <p>Record attendance accurately and prevent incorrect or repeated entries.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Bulk Attendance Management</h3>
+            <p>
+                Select a course, semester, subject and attendance date.
+                Display the relevant students together and mark each student
+                Present or Absent before saving the attendance in one batch.
+            </p>
+            <div class="feature-points">
+                <span>✓ Course and semester filtering</span>
+                <span>✓ Select subject and date</span>
+                <span>✓ Mark Present or Absent</span>
+                <span>✓ Save attendance together</span>
+            </div>
+            <a href="{% url 'allattendance' %}" class="demo-button">See Demo →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Duplicate Attendance Prevention</h3>
+            <p>
+                Prevent repeated attendance for the same student, subject and date.
+                Check existing records before saving a new attendance entry.
+            </p>
+            <div class="feature-points">
+                <span>✓ Check existing attendance</span>
+                <span>✓ Same subject and date validation</span>
+                <span>✓ Prevent duplicate records</span>
+            </div>
+            <a href="{%  url 'allattendance' %}" class="demo-button">See Demo →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔗</div>
+            <h3>Course & Semester Validation</h3>
+            <p>
+                Show students only the subjects that belong to their course
+                and semester. This helps prevent attendance being recorded
+                against an unrelated subject.
+            </p>
+            <div class="feature-points">
+                <span>✓ Match course</span>
+                <span>✓ Match semester</span>
+                <span>✓ Validate student-subject eligibility</span>
+            </div>
+            <a href="{% url 'allattendance' %}" class="demo-button">See Demo →</a>
+        </div>
+
+    </div>
+
+    <!-- Reports and Percentage -->
+    <div class="section-heading">
+        <h3>3. Attendance Reports & Analysis</h3>
+        <p>Review attendance records and understand student attendance performance.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Attendance Percentage</h3>
+            <p>
+                Calculate attendance percentage using the student's Present
+                records and total applicable attendance sessions.
+                View the result subject-wise.
+            </p>
+            <div class="feature-points">
+                <span>✓ Present attendance count</span>
+                <span>✓ Total classes count</span>
+                <span>✓ Subject-wise percentage</span>
+            </div>
+            <a href="{% url 'calculateattendance' %}" class="demo-button">See Demo →</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>Attendance Records</h3>
+            <p>
+                View saved attendance entries with student, subject,
+                date and attendance status. Use the records to review
+                previously entered attendance.
+            </p>
+            <div class="feature-points">
+                <span>✓ Student details</span>
+                <span>✓ Subject and date</span>
+                <span>✓ Present or Absent status</span>
+            </div>
+            <a href="{% url 'calculateattendance' %}" class="demo-button">See Demo →</a>
+        </div>
+
+    </div>
+
+    <footer class="dashboard-footer">
+        Student Attendance Management System
+        <span>Accurate Records • Easy Management</span>
+    </footer>
+
+</div>
+
+{% endblock %}

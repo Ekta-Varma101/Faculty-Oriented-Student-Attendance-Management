@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+\
+
+{% block 'content' %}
+
+<div class="students-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>All Students</h1>
+            <p>Students organized by course and semester</p>
+        </div>
+
+        <a href="{% url 'addstudent' %}" class="add-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <!-- Students Grouping -->
+    {% regroup data|dictsort:"course" by course as course_list %}
+
+    {% for course_group in course_list %}
+
+        <div class="course-card">
+
+            <!-- Course Heading -->
+            <div class="course-heading">
+                <h2>{{ course_group.grouper }}</h2>
+            </div>
+
+            {% regroup course_group.list|dictsort:"sem" by sem as semester_list %}
+
+            {% for semester_group in semester_list %}
+
+                <div class="semester-section">
+
+                    <h3 class="semester-heading">
+                        Semester {{ semester_group.grouper }}
+                    </h3>
+
+                    <div class="table-container">
+                        <table class="students-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Enrollment No.</th>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Semester</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for student in semester_group.list %}
+                                    <tr>
+                                        <td>{{ student.enroll_no }}</td>
+                                        <td>{{ student.name }}</td>
+                                        <td>{{ student.course }}</td>
+                                        <td>{{ student.sem }}</td>
+
+                                        <td class="actions">
+                                            <a href="{% url 'updatestudent' student.enroll_no %}"
+                                               class="edit-btn">
+                                                Update
+                                            </a>
+
+                                            <a href="{% url 'deletestudent' student.enroll_no %}"
+                                               class="delete-btn">
+                                                Delete
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No Students Found</h3>
+            <p>Please add students to display them here.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
