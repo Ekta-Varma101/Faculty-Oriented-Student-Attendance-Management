@@ -1,2 +1,2 @@
-# Faculty-Oriented-Student-Attendance-Management
+# Faculty Oriented Student Attendance Management
 Manage Student Attendance 
